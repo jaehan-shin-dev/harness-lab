@@ -1,6 +1,7 @@
 ---
 name: workflow-design
-description: 코드를 만들거나 고치는 목표에서 아키텍처 패턴, 핵심 함수 구조와 흐름, 데이터 모델, 기술 스택, seam을 사용자와 함께 정해 design.md에 기록한다. Define이 Evaluation까지 정한 뒤 부르며, 사용자가 직접 부를 수도 있다.
+description: 코드를 만들거나 고치는 목표에서 아키텍처 패턴, 핵심 함수 구조와 흐름, 데이터 모델, 기술 스택, seam을 사용자와 함께 정해 design.md에 기록한다. Define이 Evaluation까지 정한 뒤 부른다.
+user-invocable: false
 ---
 
 # Design

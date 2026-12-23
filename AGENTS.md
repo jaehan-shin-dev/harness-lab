@@ -13,7 +13,7 @@ Follow a dynamic workflow based on task requirements.
 - Skip phases when their objectives are already satisfied.
 - Revisit earlier phases when necessary.
 - Verify outcomes using objective evidence.
-- Proceed to another phase only when the user asks.
+- Proceed to another phase only when the user asks. Calling `/workflow` asks for every phase on the path it names.
 
 ### Working documents
 Keep working documents under `.goal/<goal>/` in the current working directory.

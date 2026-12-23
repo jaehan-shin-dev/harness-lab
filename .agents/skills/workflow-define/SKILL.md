@@ -1,6 +1,7 @@
 ---
 name: workflow-define
 description: workflow-grill로 사용자를 인터뷰해 목표를 Objective, Deliverable, Requirements, Constraints, Out of scope로 구체화하고 항목별 평가 기준(Evaluation)까지 goal.md에 작성한다. Define 단계에 사용한다.
+user-invocable: false
 ---
 
 # Define

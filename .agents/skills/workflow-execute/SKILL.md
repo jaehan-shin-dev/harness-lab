@@ -1,6 +1,7 @@
 ---
 name: workflow-execute
 description: Implement the tickets from the Plan phase, with the main session as orchestrator. Use for the Execute phase.
+user-invocable: false
 disable-model-invocation: true
 ---
 
@@ -36,7 +37,7 @@ Run tickets at the same time only when they are on the frontier and marked **Par
 
 5. If this changes the **frontier** of available tickets, start the newly available tickets. This allows for maximum concurrency.
 
-6. Report each ticket's status and Check results, and anything implementers reported outside their Files. Gather the design notes and ask the user which to accept: apply each accepted note to design.md, marked "(Execute에서 바뀜: <reason>)", and handle the rest by the rule below.
+6. Report each ticket's status and Check results, and anything implementers reported outside their Files. Gather the design notes for the 결과 보고. Apply each note the user accepts there to design.md, marked "(Execute에서 바뀜: <reason>)", and handle the rest by the rule below.
 
 If a ticket turns out wrong, fix the ticket files yourself when no user decision is involved; otherwise stop and tell the user to return to Define and update goal.md.
 

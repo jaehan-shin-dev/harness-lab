@@ -24,7 +24,7 @@ End the document with the "How to resume" section below, copied verbatim.
 
 If the user passed arguments, treat them as a description of what the next session will focus on and tailor the doc accordingly.
 
-**Reply:** where you are in the loop, what's on disk versus still in your head (paths, no diff dumps), the commits you made and whether the tree is clean, and the first action on resume. This is a pause, not a final report. End the reply with the line the user pastes into the new session: `Read .goal/<goal>/handoff.md and continue.`
+**Reply:** where you are in the loop, what's on disk versus still in your head (paths, no diff dumps), the commits you made and whether the tree is clean, and the first action on resume. This is a pause, not a final report. End the reply with the folder to open the new session in and the line the user pastes there: `/workflow <goal> 이어서`
 
 ```markdown
 ## How to resume

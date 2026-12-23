@@ -1,14 +1,14 @@
 ---
 name: workflow-worktree
-description: 사용자가 직접 불러, 지금 하던 goal 작업을 원래 폴더에서 옆 worktree로 옮겨 같은 세션에서 이어 하고, 끝나면 로컬 merge로 합치고 정리한다.
+description: 지금 하던 goal 작업을 원래 폴더에서 옆 worktree로 옮겨 같은 세션에서 이어 하고, 끝나면 로컬 merge로 합치고 정리한다.
 argument-hint: "<goal>"
 disable-model-invocation: true
 ---
 
 # Worktree
 
-사용자 전용이다. AI는 이 skill을 먼저 부르거나 제안하지 않는다.
-사용자가 부르는 것 자체가 지시다. 부르면 옮기거나 끝낸다.
+쓰는 때는 두 가지다. 사용자가 직접 부를 때와, `/workflow`에서 사용자가 worktree로 옮기거나 합치기로 답했을 때다. 그 밖에는 AI가 먼저 부르지 않는다.
+부르는 것 자체가 지시다. 부르면 옮기거나 끝낸다.
 
 worktree는 브랜치마다 따로 꺼낸 작업 폴더다. 이 skill은 goal 하나를 `../<저장소 폴더 이름>-<goal>` 폴더와 `goal/<goal>` 브랜치로 옮긴다.
 그동안 원래 폴더는 다른 goal에 쓸 수 있다. 끝나면 원래 폴더의 브랜치에 `--no-ff`로 merge하고 worktree와 브랜치를 지운다. push는 하지 않는다.
@@ -104,7 +104,7 @@ setup cd tools && make deps
 ## 끝내기
 
 1. worktree 안에서 `status`의 `uncommitted`를 본다. 목록 항목은 빠져 있다. 남은 미커밋 작업이 있으면 끝내기 전에 커밋한다. 커밋 규칙은 그 저장소 지침을 따른다
-2. 세션을 원래 폴더로 옮긴다(아래 "세션 옮기기"). worktree는 남겨 둔다
+2. 세션을 원래 폴더로 옮긴다(아래 "세션 옮기기"). worktree는 남겨 둔다. 처음부터 worktree에서 연 세션이라 옮길 수 없으면, 옮기지 않고 3을 `cd <원래 폴더> && python3 <이 skill 폴더>/worktree.py finish <goal> --json`으로 부른다
 3. 원래 폴더에서 `finish <goal> --json`을 부른다. script가 멈춤 조건을 모두 먼저 검사한 뒤 merge → 항목 되돌리기 → worktree 지우기 → 브랜치 지우기 순서로 한다
 4. `merge_commit`, `synced`(sync로 돌려준 파일), `copy_changed`(바뀐 채로 버린 사본), `removed`를 사용자에게 짧게 보인다
 
@@ -117,6 +117,7 @@ worktree 안에서 `finish`를 부르면 `run-from-main`으로 멈춘다. 원래
 | 도구 | worktree로 들어가기 | 원래 폴더로 나오기 |
 | --- | --- | --- |
 | Claude Code | AI가 `EnterWorktree(path=<worktree>)` | AI가 `ExitWorktree(action="keep")` |
+| pi (`cd` extension) | AI가 `cd(path=<worktree>)` | AI가 `cd(path=<원래 폴더>)` |
 | Codex | 사용자가 턴 사이에 `/cd <worktree>` 입력 | 사용자가 `/cd <원래 폴더>` 입력 |
 | 기능이 없는 도구 | 사용자가 `<worktree>`에서 새 세션을 연다 | 사용자가 원래 폴더에서 새 세션을 연다 |
 
@@ -125,7 +126,7 @@ worktree 안에서 `finish`를 부르면 `run-from-main`으로 멈춘다. 원래
 - 만들기 뒤 worktree에서 연 새 세션: 이 skill을 다시 부르지 않고 작업을 이어 한다. worktree 안에서 이 skill을 부르면 끝내기가 시작된다
 - 끝내기 ① 뒤 원래 폴더에서 연 새 세션: 이 skill을 "끝내기"라고 함께 적어 부른다. `status`는 `reenter`를 내지만 끝내기 ③부터 한다
 
-worktree 세션 안에서는 원래 폴더의 파일을 링크로 고치거나 원래 폴더를 대상으로 git 명령을 쓰지 않는다. 원래 폴더의 일은 세션을 옮긴 뒤 한다.
+worktree 세션 안에서는 원래 폴더의 파일을 링크로 고치거나 원래 폴더를 대상으로 git 명령을 쓰지 않는다. 원래 폴더의 일은 세션을 옮긴 뒤 한다. 끝내기 2의 `cd`만 예외다.
 
 ## 멈췄을 때
 
